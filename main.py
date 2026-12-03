@@ -40,6 +40,8 @@ def validate_entry(entry: str) -> str:
         raise SystemExit("entry must be a single line")
     if entry != entry.strip():
         raise SystemExit("entry must have no surrounding whitespace")
+    if not entry.strip():
+        raise SystemExit("entry must not be only whitespace")
     if not 1 <= len(entry) <= MAX_CHARS:
         raise SystemExit("entry must be one line of 1 to 60 characters")
     if not 1 <= len(entry.split()) <= 3:
